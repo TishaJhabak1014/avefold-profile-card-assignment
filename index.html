@@ -6,6 +6,14 @@
   <meta name="theme-color" content="#f4f3ef">
   <meta name="description" content="Tisha Jhabak — Software Development Engineer, AI Software Engineer, and Backend Engineer in Kolkata, India.">
   <title>Tisha Jhabak · Software Engineer</title>
+  <script>
+    (() => {
+      let savedTheme;
+      try { savedTheme = localStorage.getItem('tisha-theme'); } catch (_) {}
+      const systemPrefersDark = window.matchMedia?.('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = savedTheme || (systemPrefersDark ? 'dark' : 'light');
+    })();
+  </script>
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>

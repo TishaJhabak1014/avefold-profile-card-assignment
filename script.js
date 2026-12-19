@@ -1,10 +1,3 @@
-﻿(() => {
-      let saved;
-      try { saved = localStorage.getItem('tisha-theme'); } catch (_) {}
-      const theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-      document.documentElement.dataset.theme = theme;
-    })();
-
 const root = document.documentElement;
     const themeToggle = document.getElementById('themeToggle');
     const themeText = document.getElementById('themeText');
@@ -52,25 +45,39 @@ const root = document.documentElement;
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     });
 
+    async function copyEmail(email) {
+      if (navigator.clipboard?.writeText && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(email);
+          return true;
+        } catch (_) {
+          // Fall through to the legacy method if the Clipboard API is unavailable.
+        }
+      }
+
+      let field;
+      try {
+        field = document.createElement('textarea');
+        field.value = email;
+        field.setAttribute('readonly', '');
+        field.setAttribute('aria-hidden', 'true');
+        field.tabIndex = -1;
+        field.style.position = 'fixed';
+        field.style.left = '-9999px';
+        field.style.top = '0';
+        field.style.opacity = '0';
+        document.body.appendChild(field);
+        field.select();
+        return document.execCommand('copy');
+      } catch (_) {
+        return false;
+      } finally {
+        field?.remove();
+      }
+    }
+
     document.getElementById('copyEmail').addEventListener('click', async () => {
       const email = 'tishajhabak22@gmail.com';
-      try {
-        if (navigator.clipboard && window.isSecureContext) {
-          await navigator.clipboard.writeText(email);
-        } else {
-          const field = document.createElement('textarea');
-          field.value = email;
-          field.setAttribute('readonly', '');
-          field.style.position = 'fixed';
-          field.style.opacity = '0';
-          document.body.appendChild(field);
-          field.select();
-          const copied = document.execCommand('copy');
-          field.remove();
-          if (!copied) throw new Error('Copy command failed');
-        }
-        showToast('Email copied to clipboard');
-      } catch (_) {
-        showToast(`Email: ${email}`);
-      }
+      const copied = await copyEmail(email);
+      showToast(copied ? 'Email copied to clipboard' : `Could not copy email. Copy it manually: ${email}`);
     });

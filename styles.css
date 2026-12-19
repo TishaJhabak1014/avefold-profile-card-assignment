@@ -3,7 +3,7 @@
       --page: #f4f3ef;
       --card: #fffefa;
       --ink: #20201e;
-      --muted: #77766f;
+      --muted: #625f58;
       --line: #e9e7df;
       --accent: #b42336;
       --accent-soft: #fbe8eb;
@@ -15,7 +15,7 @@
       --page: #11110f;
       --card: #1b1b18;
       --ink: #f4f2eb;
-      --muted: #a4a198;
+      --muted: #bdb9ae;
       --line: #33322d;
       --accent: #ff7585;
       --accent-soft: #40232a;
@@ -65,7 +65,7 @@
       cursor: pointer;
     }
     .theme-toggle:hover, .icon-link:hover { border-color: var(--accent); color: var(--accent); }
-    .theme-toggle:focus-visible, a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
     .card {
       width: 100%;
       min-width: 0;
@@ -195,4 +195,10 @@
       .divider { margin: 20px 0; }
       .icon-link { width: 40px; height: 40px; }
     }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
+      }
+    }

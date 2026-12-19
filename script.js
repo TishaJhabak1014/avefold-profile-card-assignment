@@ -14,11 +14,61 @@ const root = document.documentElement;
         : '<path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/>';
     }
     syncThemeControl();
-    themeToggle.addEventListener('click', () => {
+
+    function toggleTheme() {
       const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
       root.dataset.theme = next;
       try { localStorage.setItem('tisha-theme', next); } catch (_) {}
       syncThemeControl();
+    }
+
+    themeToggle.addEventListener('click', toggleTheme);
+    const projectsToggle = document.getElementById('projectsToggle');
+    const projectToggleState = document.getElementById('projectToggleState');
+    const projectPanel = document.getElementById('projectPanel');
+    const featuredSection = projectsToggle.closest('.featured');
+    let projectPanelSettleTimer;
+
+    function settleProjectPanel() {
+      clearTimeout(projectPanelSettleTimer);
+      const expanded = projectsToggle.getAttribute('aria-expanded') === 'true';
+      projectPanel.style.visibility = expanded ? 'visible' : 'hidden';
+      projectPanel.inert = !expanded;
+      projectPanel.setAttribute('aria-hidden', String(!expanded));
+    }
+
+    projectPanel.addEventListener('transitionend', event => {
+      if (event.target === projectPanel && event.propertyName === 'grid-template-rows') settleProjectPanel();
+    });
+
+    projectsToggle.addEventListener('click', () => {
+      const expanded = projectsToggle.getAttribute('aria-expanded') === 'true';
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      clearTimeout(projectPanelSettleTimer);
+
+      projectsToggle.setAttribute('aria-expanded', String(!expanded));
+      projectToggleState.textContent = expanded ? 'Show' : 'Hide';
+      featuredSection.classList.toggle('is-collapsed', expanded);
+
+      if (!expanded) {
+        projectPanel.style.visibility = 'visible';
+        projectPanel.inert = false;
+        projectPanel.setAttribute('aria-hidden', 'false');
+      }
+
+      if (reduceMotion) {
+        settleProjectPanel();
+      } else {
+        projectPanelSettleTimer = setTimeout(settleProjectPanel, 360);
+      }
+    });
+
+    window.addEventListener('keydown', event => {
+      if (event.key.toLowerCase() !== 't' || event.repeat || event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
+      const target = event.target;
+      if (target instanceof Element && target.closest('input, textarea, select, [contenteditable="true"], [role="textbox"]')) return;
+      event.preventDefault();
+      toggleTheme();
     });
 
     function showToast(message) {

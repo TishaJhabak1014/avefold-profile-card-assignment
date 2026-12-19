@@ -1,6 +1,8 @@
-# Tisha Jhabak — Personal Profile Card
+# Tisha x Personal Profile Card
 
-A responsive personal profile card webpage for Tisha Jhabak, built with plain HTML, CSS, and JavaScript.
+A responsive personal profile card webpage, built with plain HTML, CSS, and JavaScript.
+
+Hosted page: [tishajhabak1014.github.io/avefold-profile-card-assignment](https://tishajhabak1014.github.io/avefold-profile-card-assignment/)
 
 ## Features
 
@@ -45,4 +47,4 @@ The JavaScript syntax was checked with `node --check script.js`. Browser verific
 
 ## Built with
 
-Built with OpenAI Codex.
+Built with OpenAI Codex. Crafted by Tisha.

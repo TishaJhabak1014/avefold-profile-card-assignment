@@ -5,8 +5,8 @@
       --ink: #20201e;
       --muted: #77766f;
       --line: #e9e7df;
-      --accent: #6955d9;
-      --accent-soft: #f0edff;
+      --accent: #b42336;
+      --accent-soft: #fbe8eb;
       --chip: #f4f2ec;
       --shadow: 0 28px 80px rgb(35 31 20 / 9%);
     }
@@ -17,8 +17,8 @@
       --ink: #f4f2eb;
       --muted: #a4a198;
       --line: #33322d;
-      --accent: #a99bff;
-      --accent-soft: #29243f;
+      --accent: #ff7585;
+      --accent-soft: #40232a;
       --chip: #292923;
       --shadow: 0 28px 80px rgb(0 0 0 / 32%);
     }
@@ -54,7 +54,7 @@
       align-items: center;
       gap: 8px;
       padding: 8px 11px;
-      border: 1px solid var(--line);
+      border: 1px solid var(--accent);
       border-radius: 999px;
       background: var(--card);
       color: var(--ink);
@@ -80,9 +80,9 @@
       height: 90px;
       overflow: hidden;
       border-radius: 23px 23px 0 0;
-      background: linear-gradient(115deg, #d9d2ff 0%, #eeeaff 45%, #f6e6d8 100%);
+      background: linear-gradient(115deg, #f3cbd1 0%, #f9e6e8 45%, #f6e6d8 100%);
     }
-    :root[data-theme="dark"] .cover { background: linear-gradient(115deg, #393052, #292b40 52%, #42352f); }
+    :root[data-theme="dark"] .cover { background: linear-gradient(115deg, #4b2b32, #30272b 52%, #42352f); }
     .cover::before, .cover::after {
       content: "";
       position: absolute;
